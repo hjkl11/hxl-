@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>图片轮播展示</title>
+    <style>
+        /* (2) 定义轮播图容器的样式 */
+        #slideshow {
+            width: 800px;
+            height: 450px;
+            background-color: #1a1a2e;
+            margin: 30px auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            /* 相对定位，用于图片绝对定位 */
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            line-height: 450px;
+            color: #ffffff;
+            font-size: 18px;
+        }
+
+        /* img标签样式 */
+        #slideshow img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            /* 淡入动画 */
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        /* 图片淡入动画 */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* 提示文字样式 */
+        #tip {
+            text-align: center;
+            color: #ff6600;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 align="center">图片轮播展示</h1>
+
+    <!-- (1) 创建轮播图容器，设置唯一ID -->
+    <div id="slideshow">正在加载图片...</div>
+    <p id="tip"></p>
+
+    <!-- (3)~(8) JavaScript代码 -->
+    <script>
+        // (3) 使用document.getElementById获取轮播图容器的引用
+        var slideshow = document.getElementById("slideshow");
+        var tip = document.getElementById("tip");
+
+        // (4) 创建包含多张图片链接的数组
+        // ⚠️ 请将图片文件名替换为你实际存在的图片
+        var images = [
+            "image1.jpg",
+            "image2.jpg",
+            "image3.jpg",
+            "image4.jpg"
+        ];
+
+        var currentIndex = 0;
+        var timer = null;
+
+        // 预检查图片是否存在
+        function checkImage(url) {
+            var img = new Image();
+            img.onload = function() {
+                tip.textContent = "图片加载正常：" + url;
+            };
+            img.onerror = function() {
+                tip.textContent = "⚠ 图片不存在：" + url + "（请检查文件名和路径）";
+            };
+            img.src = url;
+        }
+
+        // (6) 创建nextImage函数，切换到下一张图片
+        function nextImage() {
+            currentIndex++;
+            if (currentIndex >= images.length) {
+                currentIndex = 0;
+            }
+            // 创建新的img元素替换容器内容
+            slideshow.innerHTML = "";
+            var img = document.createElement("img");
+            img.src = images[currentIndex];
+            img.alt = "轮播图片 " + (currentIndex + 1);
+            slideshow.appendChild(img);
+            checkImage(images[currentIndex]);
+        }
+
+        // (7) 网页加载完成后，显示初始的第一张图片
+        var firstImg = document.createElement("img");
+        firstImg.src = images[0];
+        firstImg.alt = "轮播图片 1";
+        slideshow.innerHTML = "";
+        slideshow.appendChild(firstImg);
+        checkImage(images[0]);
+
+        // (5) 使用setInterval创建定时器，每3000毫秒切换一次
+        timer = setInterval(nextImage, 3000);
+
+        // (8) 鼠标事件监听器：悬停暂停，离开恢复
+        slideshow.addEventListener("mouseenter", function() {
+            clearInterval(timer);
+            tip.textContent = "已暂停（鼠标悬停中）";
+        });
+
+        slideshow.addEventListener("mouseleave", function() {
+            timer = setInterval(nextImage, 3000);
+            tip.textContent = "已恢复自动播放";
+        });
+    </script>
+
+</body>
+</html>

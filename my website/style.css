@@ -1,0 +1,21 @@
+/* (2) 定义轮播图容器的样式 */
+#slideshow {
+    /* 宽度 */
+    width: 800px;
+    /* 高度 */
+    height: 450px;
+    /* 背景颜色（图片加载前的底色） */
+    background-color: #1a1a2e;
+    /* 居中显示 */
+    margin: 0 auto;
+    /* 背景图设置：覆盖整个容器、居中、不重复 */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    /* 圆角 */
+    border-radius: 10px;
+    /* 阴影 */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    /* 过渡动画：背景图切换时平滑过渡 */
+    transition: background-image 0.8s ease-in-out;
+}
